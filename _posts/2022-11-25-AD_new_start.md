@@ -1114,19 +1114,18 @@ python3 build_herv_gtf.py /public/home/GENE_proc/wth/ADnew/reference/herv_annota
 
     - 关联目标为Telescope位点时，从HERVarium internal记录指向的internal出发，沿候选所在的5′或3′侧，在同一目标位点的`exon`中查找间隔为0–200bp的最近一条。如果**最近一条是Telescope原注释的LTR**，且标记为`ltr`或该侧对应的`ltr5`／`ltr3`，就保留原LTR，把新增候选记为`flank_pair_not_qualified`排除
     - 关联目标为ERVL-MaLR位点时，由于telescope不提供ERVL-MaLR的家族对应，所以不进行这一步过滤
-    
-    上述条件排除10,228条（`flank_pair_not_qualified`）
-- **`rmsk`核验**：Solo共排除124,483条，侧翼共排除91条。最终有409,685条solo和176条侧翼通过`rmsk`核验
+    上述条件排除10,151条（`flank_pair_not_qualified`）
+- **`rmsk`核验**：Solo共排除124,483条，侧翼共排除94条。最终有409,685条solo和250条侧翼通过`rmsk`核验
 - 查LTR**是否与已定稿的新增internal冲突**：如果两条候选的模型或链方向不同，各自都有精确单条`rmsk`证据，而且共有bp不超过较短候选长度的20%，就允许同时保留；其余与已定稿新增internal重叠的LTR排除（`overlap_added_internal`），涉及58条solo、0条侧翼
   - 侧翼还要检查它与所指internal之间的间隔：如果间隔内已有其他位点的计数片段，就排除该侧翼，记`intervening_locus`（后面还会进行一次）
 - 把剩下的solo和侧翼放在**一起去重**：沿用上一步允许两个候选同时保留的条件，对其余重叠按以下顺序处理
-  - 按`精确单条＞多条＞近似单条`排序：如果一条LTR和已经保留的、更高一档证据的LTR发生重叠冲突，就排除证据较低的这一条（`lower_evidence_overlap`），排除683条solo、0条侧翼
+  - 按`精确单条＞多条＞近似单条`排序：如果一条LTR和已经保留的、更高一档证据的LTR发生重叠冲突，就排除证据较低的这一条（`lower_evidence_overlap`），排除684条solo、0条侧翼
   - 同一档证据内，先找重复记录：两条LTR同链、同模型、同ERV大类，且共有bp分别占两条LTR各自长度的至少80%，就视为重复。在重复中先选有internal指向的一条；若两条都有指向或都没有指向，再选`rmsk`实际支持的基因组bp较多的一条，仍相同则按`source_id`降序取排在前面的一条（`duplicate_candidate`），这一步排除0条
   - 若仍有重叠冲突，就排除冲突双方（`equal_evidence_overlap`），本批排除687条solo、0条侧翼
   
     注：这里“同一档去掉重复记录后仍有重叠冲突”不是说`source_id`也相同，是因为如果两条solo LTR都属于“近似单条”，也同链、同模型、同ERV大类，但双向覆盖率只有50%，低于判重要求的80%，所以两条都会走到下一步；此时它们仍然重叠，证据又同档，按规则两条都排除
 - **复查侧翼与目标之间的间隔**：如果这一轮选出的其他LTR也在侧翼与目标之间形成了其他位点的计数片段，就移除该侧翼，对剩余LTR重新判重，前后两次间隔检查合计排除4条侧翼，记`intervening_locus`
-- 最终独立收录408,257条solo，记`added_solo_ltr`；172条侧翼作为`ltr5`或`ltr3`的`exon`写入目标`gene_id`，记`added_flank_exon`，其中6条补给Telescope位点，166条补给新增internal
+- 最终独立收录408,256条solo，记`added_solo_ltr`；246条侧翼作为`ltr5`或`ltr3`的`exon`写入目标`gene_id`，记`added_flank_exon`，其中6条补给Telescope位点，240条补给新增internal
 
 **结果文件说明**：
 - `herv_loci_final.hg38.gtf.gz`：包含三大类hERV（ERV1、ERVK、ERVL）的主gtf
@@ -1147,24 +1146,24 @@ python3 build_herv_gtf.py /public/home/GENE_proc/wth/ADnew/reference/herv_annota
 | --------------------- | ----------: | ----------: | ----------: |
 | 保留的Telescope原位点 |      14,203 |           0 |      14,203 |
 | 独立新增internal位点  |       3,831 |       1,156 |       4,987 |
-| 独立新增Solo LTR位点  |     186,881 |     221,376 |     408,257 |
-| **最终位点总数**      | **204,915** | **222,532** | **427,447** |
-| 补入目标位点的侧翼LTR |           7 |         165 |         172 |
-| 全部计数片段          |     246,400 |     222,697 |     469,097 |
+| 独立新增Solo LTR位点  |     186,880 |     221,376 |     408,256 |
+| **最终位点总数**      | **204,914** | **222,532** | **427,446** |
+| 补入目标位点的侧翼LTR |          81 |         165 |         246 |
+| 全部计数片段          |     246,473 |     222,697 |     469,170 |
 
 - 注：补入的侧翼LTR是作为一个位点里面的`exon`行，而不是独立位点
 
 **结果gtf总结**：
 - 位点数的增长主要来自Solo LTR
-  - 主GTF从14,203个Telescope位点增加到204,915个，新增部分以186,881个Solo LTR为主
+  - 主GTF从14,203个Telescope位点增加到204,914个，新增部分以186,880个Solo LTR为主
   - 主GTF和MaLR GTF的Solo LTR候选最终保留率分别为78.5%和74.2%
-  - 两份GTF合计收录的408,257个Solo LTR中，329,965个（80.8%）可以在原始UCSC rmsk中核对到坐标完全一致的单条记录
+  - 两份GTF合计收录的408,256个Solo LTR中，329,965个（80.8%）可以在原始UCSC rmsk中核对到坐标完全一致的单条记录
 - 新增internal和侧翼少
   - 26,730条internal进入`rmsk`核验，14,208条拿到合格证据，其中9,202条随后在10%模型覆盖率这一步被排除
-  - 21,389条侧翼LTR输入中，6,630条与原Telescope LTR精确重复，4,264条与原`exon`同链重叠，10,228条未通过归属、配对或位置检查；剩余267条进入`rmsk`核验，176条通过，其中4条因与目标之间夹有其他位点而排除，最终补入172条
+  - 21,389条侧翼LTR输入中，6,630条与原Telescope LTR精确重复，4,264条与原`exon`同链重叠，10,151条未通过归属、配对或位置检查；剩余344条进入`rmsk`核验，250条通过，其中4条因与目标之间夹有其他位点而排除，最终补入246条
 - 位点级和大类级计数有明确的注释依据，家族级汇总的覆盖范围较小
-  - 主GTF新增Solo LTR中，70,736个有唯一家族，20,180个有多个候选家族，95,965个家族未定
-  - 3,831个新增internal中仅10个有唯一家族
+  - 主GTF新增Solo LTR中，73,200个有唯一家族，21,354个有多个候选家族，92,326个家族未定
+  - 3,831个新增internal中仅561个有唯一家族
 
 **我们使用的位点id**（`gene_id`）：
 - 独立新增位点统一按`模型_染色体_起点_终点_方向`命名；家族唯一时加`家族_`前缀；起止坐标为1-based、两端包含；`plus`表示正链，`minus`表示负链。例如`HERVW_LTR17_chr1_30229414_30230274_plus`依次表示HERVW家族、LTR17模型、chr1、起点、终点和正链
@@ -1184,9 +1183,16 @@ python3 build_herv_gtf.py /public/home/GENE_proc/wth/ADnew/reference/herv_annota
   - 32个在Telescope表中已有对应
   - 有7个名称（如`PTR5`、`MER9`和`LTR40`）在HERVarium、rmsk和Dfam里都查不到同名模型或可确认的别名
   - 最终补了`LTR16D → ERV316A3`这个对应关系
-- 在[Classification and characterization of human endogenous retroviruses; mosaic forms are common](https://link.springer.com/article/10.1186/s12977-015-0232-y)中（正文Table 4+附录，作者根据整段DNA和内部Pol蛋白的相似性等证据也划分了一些LTR与hERV家族的对应
-  - 
-  - 该文章中把`LTR21A`划分给`HERVH48-int`，Telescope原表把`LTR21A`配给`HERVFH21`，HERVarium里也能看到这两种组合，于是我们把`LTR21A`同时写在`HERVFH21`和`HERVH48`两行
+- 在[Classification and characterization of human endogenous retroviruses; mosaic forms are common](https://link.springer.com/article/10.1186/s12977-015-0232-y)中，作者根据整段DNA和内部Pol蛋白的相似性等证据也划分了一些LTR与hERV家族的对应
+  - 正文先看表4的`HERV clade`和`Repbase identifiers`两列；例如`MER65`这一行，`Repbase identifiers`写的是`MER65/MER65C`，所以把`MER65C`记到`MER65`组。这里只收录至少有一条典型前病毒链的分组，所以还需要查补充材料
+  - Word先定位`5.2. The chosen HERV groups`，再在文档中搜`Its LTR`，一共搜到51处，常见写法有`Its LTR is`和`Its LTRs are`，直接写`LTRs are`的段落也一起看。先往上找家族标题，再读前后文确认`Its`指哪一组，接着找`The internal sequence is`、`Its internal portion is`这类写internal的句子
+    
+    比如`MER84`（`10530`）先写`Its LTR is MER84`，紧接着写`The internal sequence is MER84-INT`，这一对可以直接补。后面`It is related to`是在说相关性，`MER83 was joined with MER84`之后的`Its LTR is MER83`则是接着说`MER83`，所以`MER84-int`行只补`MER84`
+  - 把明确的配对和Telescope原表里同一家族的那一行比较，已有的保留，缺的按项目里的`repName`补上。遇到旧名就查正文表4或Dfam、UCSC的名称对照。只写到总称、`similar to`这类相似性说明，或没说清具体配对的先不补
+    
+    例如`HUERSP1`（`10910`）条目列了几个Repbase名称，括号里的`in the latter case it uses LTR19b and LTR19c`指最后一个`LTR25-INT`。单独的`LTR25`（`10950`）条目写的是`Its LTR is LTR25`，所以`LTR19B/C`只记在注释里，`LTR25`行只留`LTR25`。对照原表，这篇文章一共补了14个对应
+  
+    该文章中把`LTR21A`划分给`HERVH48-int`，Telescope原表把`LTR21A`配给`HERVFH21`，HERVarium里也能看到这两种组合，于是我们把`LTR21A`同时写在`HERVFH21`和`HERVH48`两行
 - 得到了新的[families.tsv](https://lwstkhyl.me/api/download/A_new_start%2Fdata%2Fherv_annotation%2Ffamilies.tsv?)，前面的结果链接为加上这个对应关系之后的新结果
 
 位点的重叠情况：不考虑Telescope自己或HERVarium自己的重叠，telescope与HERVarium之间的重叠这个之前我们在去重时已经排除了，现在有一种比较诡异的情况，有11个位点的坐标和模型标注都高度一致，只有正反链的区别
@@ -1204,10 +1210,10 @@ python3 build_herv_gtf.py /public/home/GENE_proc/wth/ADnew/reference/herv_annota
 
   | Group归属    | 含internal位点 | Solo LTR位点 |
   | ------------ | -------------: | -----------: |
-  | 可唯一归组   |         14,213 |       79,841 |
-  | 跨group候选  |              0 |       11,075 |
-  | 无family标签 |          4,977 |      317,341 |
-  | 两份GTF合计  |         19,190 |      408,257 |
+  | 可唯一归组   |         14,764 |       82,305 |
+  | 跨group候选  |              0 |       12,249 |
+  | 无family标签 |          4,426 |      313,702 |
+  | 两份GTF合计  |         19,190 |      408,256 |
   
   ![AD_5](/upload/md-image/other/AD_5.jpg){:width="600px" height="600px"}
 - LTR种类分布：一个位点的多个侧翼LTR也算成多个LTR
@@ -1226,7 +1232,7 @@ python3 build_herv_gtf.py /public/home/GENE_proc/wth/ADnew/reference/herv_annota
   ![AD_6](/upload/md-image/other/AD_6.jpg){:width="500px" height="500px"}
 
   - ERVL-MaLR的位点数是ERV1的两倍多，两类覆盖的基因组长度却几乎相同
-  - 四类合并后共覆盖190.28Mb，占24条主染色体总长的6.16%
+  - 四类合并后共覆盖190.32Mb，占24条主染色体总长的6.16%
 - 各class的Internal侧翼类型分布：用`ltr5`和`ltr3`标签将19,190个含internal的位点分为双侧、仅5′、仅3′和无明确侧翼
   
   ![AD_7](/upload/md-image/other/AD_7.jpg){:width="600px" height="600px"}
@@ -1891,6 +1897,15 @@ bash submit.sh all  # /public/home/GENE_proc/wth/ADnew/longread/02_alignment/
 
 ### 文献阅读
 
+[Genome-wide analysis of common structural variants in Alzheimer's disease identifies a risk-associated regulatory CCG repeat in FAM193B](https://www.nature.com/articles/s41593-026-02481-z)
+- 长读长测的SV，与HERV可比较下位置；此外里面单细胞数据，有没有好用的
+
+[Rare and common genetic variants shape single-cell immune gene expression](https://www.nature.com/articles/s41586-026-10721-2) \| [Genetic variants shape single-cell chromatin accessibility and disease risk](https://www.nature.com/articles/s41586-026-11173-4)
+- 同样TenK10K, 免疫单细胞caQTL。 TenK10K这批一期论文发出来前至少两年吧，数据就已经在相关网站公布、大家就已经在用了。上述两篇论文是我们组要多关注的，相关数据可用于单细胞调控网络迁移学习、虚拟细胞等各位在做的方向
+
+[Reconstructing developmental and disease progression with sample-level embeddings](https://www.cell.com/cell/fulltext/S0092-8674(26)01268-7)
+- scSLIDE方法是否可参考：通过量化不同样本的细胞在高维细胞状态空间中的分布，将单细胞数据转化为能够直接比较的样本表征
+
 #### Lifespan single-cell transcriptomic atlas of the human prefrontal cortex
 
 [原文链接](https://www.nature.com/articles/s41586-026-10271-7)
@@ -2315,8 +2330,9 @@ fig3-5共用的拟时序流程：
 | 空间模块评分     | “The first principal component (PC1) … representing module expression”      | 用多基因综合分数表达模块空间分布。                     | Methods第20页 |
 | 节律建模         | “residualized expression … fit to a cosinor model separately in each group” | 先校正年龄等因素，再分别重建两年龄组的24小时节律。     | Methods第20页 |
 
-#### Reconstructing developmental and disease progression with sample-level embeddings
+#### Alzheimer’s disease genetics converges on microglial and neuronal dysregulation
 
-[原文链接](https://www.cell.com/cell/fulltext/S0092-8674(26)01268-7)
+[原文链接](https://www.nature.com/articles/s41586-026-11206-y)
+
 
 

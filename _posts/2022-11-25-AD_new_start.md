@@ -2405,7 +2405,7 @@ Uffelmann、Wightman等，*Nature*，2026年10月28日。下文用`SD`加数字�
     - 筛选样本信息充足的SNP：论文只保留有效样本量达到该分析中最大值的60%的SNP，如果某个SNP只在少数队列中有结果，合计有效样本量低于这个门槛，就会被滤掉
     - 作为下游分析的样本量输入：例如做局部遗传相关分析时，作者把N<sub>eff</sub>输入LAVA，并以N<sub>eff</sub>/2分别填写等效病例数和对照数
 
-![AD_2_1](/upload/md-image/other/AD_2_1.webp){:width="600px"}
+![AD_2_1](/upload/md-image/other/AD_2_1.webp){:width="600px" height="600px"}
 - 上方是样本数据构成
 - 中间左侧：曼哈顿图，表示全基因组关联分析找风险位点
   - 把五个祖源的GWAS结果做固定效应荟萃分析（把不同队列对同一个SNP的效应估计做加权平均），得到每个SNP的合并p值。用这张结果表中的染色体、基因组坐标和p值画图
@@ -2424,15 +2424,15 @@ Uffelmann、Wightman等，*Nature*，2026年10月28日。下文用`SD`加数字�
 
 **Fig.2 从多祖源GWAS得到风险位点**
 
-![AD_2_2](/upload/md-image/other/AD_2_2.webp){:width="600px"}
+![AD_2_2](/upload/md-image/other/AD_2_2.webp){:width="600px" height="600px"}
 - 使用刚刚在fig1中介绍的“把五个祖源的GWAS结果做固定效应荟萃分析”，之后从显著SNP划出风险区间：给每个达$$P<5\times10^{-8}$$的SNP向两侧各扩250kb，同染色体上重叠的窗口合并，每个区间用P值最小的SNP代表(lead SNP)
 - 圆周按染色体位置排列，每个点是一个SNP，纵轴是$$-\log_{10}P$$，越往外表示关联证据越强
   - 深色点：$$P<5\times10^{-8}$$，达到全基因组显著性
   - 浅色点：$$5\times10^{-8}\le P<5\times10^{-5}$$
 - 外圈是各区间里可能起作用的基因（基因名来自后续的效应基因提名），红字对应新位点
 
-![AD_2_s2](/upload/md-image/other/AD_2_s2.webp){:width="600px"}
-- sFig.2将五个祖源各自的GWAS画成五张曼哈顿图
+![AD_2_s2](/upload/md-image/other/AD_2_s2.webp){:width="600px" height="600px"}
+- Extended Data Fig.2将五个祖源各自的GWAS画成五张曼哈顿图
 
   | 区间在哪个分析中显著  |  区间数 | 其中新位点 |
   | --------------------- | ------: | ---------: |
@@ -2450,10 +2450,10 @@ Uffelmann、Wightman等，*Nature*，2026年10月28日。下文用`SD`加数字�
 
 **Extended Data Fig.4 + Supplementary Fig.10b**：加入proxy后有什么变化
 
-![AD_2_s4](/upload/md-image/other/AD_2_s4.webp){:width="600px"}
+![AD_2_s4](/upload/md-image/other/AD_2_s4.webp){:width="600px" height="600px"}
 - 上半部是病例–对照GWAS，下半部是proxy GWAS，病例–对照检出95个，proxy检出12个；在127个位点中，加入proxy增加32个达标位点，其中24个是新位点
 
-![AD_2_ss10](/upload/md-image/other/AD_2_ss10.jpg){:width="600px"}
+![AD_2_ss10](/upload/md-image/other/AD_2_ss10.jpg){:width="600px" height="600px"}
 - 横轴为直接病例–对照效应，纵轴为校正到同一尺度的proxy效应
 - a画124个共有lead SNP，b去掉APOE lead SNP后重画
 - 说明用父母病史估出来的SNP效应，乘以2校正后，和用本人是否患AD估出来的效应总体相近。比如，同一个SNP在本人病例–对照分析里与AD风险升高有关，在proxy分析里通常也是同方向，效应大小也接近
@@ -2470,7 +2470,7 @@ Uffelmann、Wightman等，*Nature*，2026年10月28日。下文用`SD`加数字�
   - 前两项证据不足时，已知位点参考既往GWAS提名的基因，新位点结合分子QTL（与基因表达、蛋白量等分子特征有关的遗传位点）的共定位和孟德尔随机化结果，再看离代表SNP最近的基因和已有实验
   - 不同证据指向多个基因、难以选出一个时，作者并列报告这些候选基因
 - 以第61号位点为例，代表SNP是rs34221447，FLAMES提名了SYK，作者再用小胶质细胞的表达数据查它和AD的关联
-  - **表达定量性状位点(expression quantitative trait locus, eQTL)**是与基因表达量有关的基因组位点，比如某个SNP的不同性状对应SYK表达偏高或偏低
+  - **表达定量性状位点(expression quantitative trait locus, eQTL)**是与基因表达量有关的基因组位点，比如某个SNP的不同等位基因对应SYK表达偏高或偏低
   - **共定位(colocalization)**：比较同一区间的GWAS和eQTL，两个峰的位置接近、周围SNP的信号分布也相似时，支持它们来自同一处变异
   - **孟德尔随机化(Mendelian randomization, MR)**：借助遗传变异(SNP)来推断因果关系（基因-疾病）。以基因X为例，作者先从eQTL数据里找一个SNP，携带某个等位基因的人平均有更高的X表达；再去查AD的GWAS，看携带同一个等位基因的人，AD风险是升高还是降低。这个SNP就是用来推断表达效应的工具变量，如果这个SNP对AD的影响是通过改变X的表达产生的，就支持X表达升高（提高X表达的等位基因）可能增加AD风险
   - 小胶质细胞里的SYK eQTL和AD关联有证据指向同一个变异，MR提示遗传预测的SYK表达偏低与较高的AD风险有关
@@ -2480,6 +2480,7 @@ Uffelmann、Wightman等，*Nature*，2026年10月28日。下文用`SD`加数字�
 
 **遗传信号集中在哪些功能（Fig.1左下）**
 - 先做**基因层面的关联分析(gene-based association analysis)**：把GWAS里每个SNP各自的关联结果，整理成每个基因一个关联结果。比如，基因X所在的基因组区间里有3个SNP，GWAS已经分别算出这3个SNP与AD关联的P值。MAGMA把这3个SNP的关联证据合起来，同时考虑它们LD的情况，最后为基因X算出一个P值。这个基因层面的P值越小，说明基因X这个区域里的遗传变异与AD有关的证据越强
+  - MAGMA是一个做GWAS下游分析的统计软件，GWAS给出的是“每个SNP与AD的关联结果”，MAGMA先把这些结果汇总成每个基因的AD关联分数，再用这套分数检验哪些通路或细胞类型的基因更集中地携带AD遗传信号
 - 再用MAGMA做**基因集富集分析(gene-set enrichment analysis)**，看同一组基因对AD的影响是否强于背景基因，最后有72组达到显著标准
   - 作者用**两两条件分析(pairwise conditional analysis)**把两份名单一起检验，如果考虑另一组后，一组的证据明显变弱，两组可能反映的是同一批遗传信号，作者把相近的结果归到一起
 - 几个例子
@@ -2492,7 +2493,7 @@ Uffelmann、Wightman等，*Nature*，2026年10月28日。下文用`SD`加数字�
 
 **和AD遗传关联较强的基因，平时在哪类脑细胞里更活跃(Supplementary Fig.7)**
 
-![AD_2_ss7](/upload/md-image/other/AD_2_ss7.jpg){:width="500px"}
+![AD_2_ss7](/upload/md-image/other/AD_2_ss7.jpg){:width="500px" height="500px"}
 - 7a做细胞类型富集分析(cell-type enrichment analysis)：拿两份数据，一份是MAGMA算出的每个基因和AD的遗传关联强弱，另一份是正常人的各类脑细胞的基因表达量
   - 先用每个基因在各类细胞里的平均表达量作参照，再问“在某一类细胞里相对高表达的基因，是否也与AD关联更强”
   
@@ -2505,12 +2506,12 @@ Uffelmann、Wightman等，*Nature*，2026年10月28日。下文用`SD`加数字�
 
 **AD中哪些细胞的表达变化与AD遗传关联有关(Fig.3)**：Supplementary Fig.7比较非AD样本中细胞类型特异基因，Fig.3比较AD与对照的差异表达基因
 
-![AD_2_3](/upload/md-image/other/AD_2_3.webp){:width="500px"}
+![AD_2_3](/upload/md-image/other/AD_2_3.webp){:width="500px" height="500px"}
 - **先看病例和对照的表达差异**
-  - 表达数据来自[Nakatsuka等](https://doi.org/10.1038/s41467-025-62579-z)汇总的前额叶snRNA-seq，他们先pseudobulk把同一个样本、同类细胞核测得的表达量加和，再按样本比较病例和对照
+  - 表达数据来自[Nakatsuka等](https://doi.org/10.1038/s41467-025-62579-z)汇总的前额叶snRNA-seq，他们先用pseudobulk的方法先把同一个样本、同类细胞核测得的表达量加和，再按样本比较病例和对照
   - 在每种细胞类型内部差异表达分析，找出在AD中表达升高或降低的基因
   - SumRank找在不同数据集里重复出现同方向变化的基因（也是在每种细胞类型内）
-- **用MAGMA做基因属性分析(gene property analysis)**，把同一个基因的GWAS和差异表达结果综合，看上调越强的基因，AD遗传关联是否也越强，再用同样的方法看下调；如果越上调的基因的AD遗传关联也越强，就称为“AD中上调程序富集”
+- **用MAGMA做基因属性分析(gene property analysis)**，把同一个基因的GWAS和差异表达结果综合，看上调的统计证据（p值）越强的基因，AD遗传关联是否也越强，再用同样的方法看下调；如果越上调的基因的AD遗传关联也越强，就称为“AD中上调程序富集”
 - fig3：画每种细胞P值更小的方向
   - 横轴是21类细胞或亚类，蓝色为胶质，绿色为内皮，浅紫为神经元
   - 纵轴是$$-\log_{10}P_{\rm MAGMA}$$乘方向
@@ -2523,19 +2524,18 @@ Uffelmann、Wightman等，*Nature*，2026年10月28日。下文用`SD`加数字�
   - 小胶质细胞上调的富集仍过线，三个神经元亚类只达到未校正p值0.05，可能反映了多类神经元共有的下调
 
 **怎样从这些信号找到具体基因(Supplementary Note 12 + Supplementary Data 9、16)**：作者根据前面得到的差异表达p值和gwas的校正后p值\<0.05，从小胶质细胞里挑出31个在AD中有上调证据、同时与AD有较强遗传关联的基因（其中12个也在Supplementary Fig.7挑出的30个基因里）；神经元则要求在三个亚类中下调p值\<0.05，同时gwas的校正后p值\<0.05，取交集得到三个基因
-- **SYK**：前面第61号位点的共定位和MR结果支持，这次也通过小胶质细胞的筛选。同时，已有小鼠实验发现，去掉小胶质细胞里的SYK后，脑内积累的Aβ更多，提示SYK参与小胶质细胞对Aβ的反应
 - **APH1B**：通过神经元的筛选。APH1B编码的蛋白是γ分泌酶的一部分，这组蛋白参与切割APP，提供了神经元表达变化可能与APP加工有关的线索
 
 **Fig.4 常见SNP的遗传力有多大，能否预测AD风险**
 
-![AD_2_4](/upload/md-image/other/AD_2_4.webp){:width="500px"}
+![AD_2_4](/upload/md-image/other/AD_2_4.webp){:width="500px" height="500px"}
 - fig4a：
   - **责任度(liability)**：一个人有多容易患病的连续数值。作者假定人群患病率是5%，相当于把责任度最高的5%预测为患病。用于把“是否AD”的指标换成“AD风险”指标，也就是把遗传力表示为“SNP能解释多少人与人之间的患病倾向差异”
   - LDSC和SBayesRC都是看SNP的遗传力占比
     - **LDSC**：连锁不平衡评分回归。和周围变异联系更多的SNP，在GWAS里是不是平均显示出更强的AD关联？这些SNP更容易间接发现附近风险变异的信号。具体来说，画一张图，每个点是一个SNP，横轴是它的LD分数，纵轴是它在GWAS中与疾病的关联强度，看关联强度随LD分数升高了多少（斜率），用它估算这些SNP合起来能解释多少SNP遗传力
     - **SBayesRC**：把很多SNP放在一起估计各自的影响，同时考虑哪些SNP常一起遗传，减少把同一个遗传信号算两遍的情况，也参考变异所在位置的功能信息（比如某个SNP落在可能调节基因表达的区域）
   - 横轴是祖源，纵轴表示人与人的患病倾向差异中，有多少能由SNP解释
-  - 用同一批欧洲祖源病例–对照数据，LDSC估到约6%，SBayesRC约16%，LDSC大幅低估了AD的SNP遗传力；非洲和东亚两组的误差线较长，祖源之间的遗传力差异仍难以判断
+  - 用同一批欧洲祖源病例–对照数据，LDSC估到约6%，SBayesRC约16%，LDSC大幅低估了AD的SNP遗传力；东亚和非洲祖源的估计区间更宽，祖源之间的比较还有较大不确定性
 - fig4b：
   - **多基因评分(polygenic score, PGS)**：用SBayesRC根据GWAS给每种变异估一个权重，按一个人携带哪些变异、各有几份，把对应的分值加起来；`EUR`模型只用欧洲祖源权重，`Multi`模型就是综合EUR、AFR、EAS三个祖源，用留一队列验证的方法估算权重
     - **留一队列验证(leave-one-cohort-out validation)**：每轮构建PGS时，都把待评估队列从训练GWAS里排除。例如要在UK Biobank里验证，就先从用来估计SNP权重的GWAS里排除整个UK Biobank，再用其他队列算出的权重给这批人打分
@@ -2553,7 +2553,7 @@ Uffelmann、Wightman等，*Nature*，2026年10月28日。下文用`SD`加数字�
   - 欧洲祖源的总SNP遗传力约16%，rs429358一个位点就贡献约6个百分点，占总SNP遗传力的近四成
 - **做预测(Extended Data Figs.6–7)**，邻近的SNP也可能带着APOE信号，所以作者以rs429358为中心，去掉两侧各5Mb内的全部SNP，再按每人带了哪些区域外变异、每种带几份，把对应的分值加起来，得到区域外PGS
 
-  ![AD_2_ss6](/upload/md-image/other/AD_2_ss6.webp){:width="500px"}
+  ![AD_2_ss6](/upload/md-image/other/AD_2_ss6.webp){:width="500px" height="500px"}
   - 在同一队列里，分别数每个人有几份ε2和几份ε4，把这两个数和前10个遗传主成分一起放进预测模型，再加上区域外PGS重算解释度，结果多解释了一部分患病倾向差异
   - 知道每个人带几份ε2和ε4之后，区域外的SNP还能提供额外的预测信息
 

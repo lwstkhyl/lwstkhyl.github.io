@@ -1202,11 +1202,17 @@ python3 build_herv_gtf.py /public/home/GENE_proc/wth/ADnew/reference/herv_annota
 
 ##### try3
 
-总体思想：不直接排除varium的位点
-- 关于分类表：varium里面没有家族对应的LTR应该归到哪个家族，是否根据varium的LTR和internal的匹配记录去补分类表？可以把分类表加几列（在varium里面出现的、在论文word里面记述的）
-- 侧翼LTR：role=both保留，为了避免重复计数可以归给其中一边；对于varium与telescope有overlap的情况，如果telescope和varium都在200bp以内就取并集，如果不在200bp以内变solo
-- internal：varium与telescope取并集，如果是同一个LTR模型就算成一个，不同就算成两个独立的internal
-- 总体思想：不直接排除varium的位点，因为最开始已经与rmsk对照过，所以能确保进入这一步的位点都是有依据的，所以能合并的尽量合并，合并不了的算独立位点
+指导思想：
+- 关于分类表：之前你是找的几篇论文里面LTR和hERV家族的对应关系，HERVarium也是关于hERV的，它里面出现的LTR都对应到hERV家族了吗？里面没有家族对应的LTR应该归到哪个家族？
+  - 一是可以再去那几篇论文里找这些LTR的记录，看能否有明确对应
+  - 二是根据HERVarium的LTR和internal的匹配记录去补分类表，比如HERVarium的这个位点与telescope的有hERV分类的位点高度重合，就可以把这个LTR归类？
+  - 如果现在不能确定，可以先把分类表加几列，除了之前已经整合进去的，还可以记录上`在HERVarium里面出现的未能分类的`，以及`在论文word里面记述（但是由于某种原因没整合进去）的`
+- 关于合并：最关键的一点**不直接排除HERVarium的位点**，因为最开始已经与rmsk对照过，所以能确保进入这一步的位点都是有依据的，所以能合并的尽量合并，合并不了的算独立位点
+  - 侧翼LTR：`role=both`保留，为了避免重复计数可以归给其中一边；对于HERVarium与telescope有overlap的情况，设定一个标准来判断是合并区间还是把HERVarium的设置为soloLTR（比如如果它们同家族、长度在200bp以内就合并，重叠程度较小且序列较长就变solo，注意这只是一个简单建议，后续不一定要严格采用）
+  - internal：同上面侧翼LTR，设置一个标准合并或算成两个独立的internal
+
+
+
 
 ##### 概览
 
@@ -1894,14 +1900,15 @@ bash submit.sh all  # /public/home/GENE_proc/wth/ADnew/longread/02_alignment/
     - 结合`strand_relation`，判断RNA为正义还是反义转录
     - 根据read明细检查同一条read对三个组成区域以及模型两端的支持情况
 
+##### try2
 
-
+长读长split read之后是否考虑多重比对
+长读长嵌合转录本（直接读穿到下一个基因还是有明确剪接位点），新转录本有多少
 
 
 #### 命名和整合
 
 命名统一到同一层级（比如id都只包含LTR种类不包括hERV家族），都用一种形式（不要telescope的用原名 新增的用自己的名字），对应其它注释表的什么位点
-
 
 
 

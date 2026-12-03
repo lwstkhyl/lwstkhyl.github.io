@@ -1211,6 +1211,39 @@ python3 build_herv_gtf.py /public/home/GENE_proc/wth/ADnew/reference/herv_annota
   - 侧翼LTR：`role=both`保留，为了避免重复计数可以归给其中一边；对于HERVarium与telescope有overlap的情况，设定一个标准来判断是合并区间还是把HERVarium的设置为soloLTR（比如如果它们同家族、长度在200bp以内就合并，重叠程度较小且序列较长就变solo，注意这只是一个简单建议，后续不一定要严格采用）
   - internal：同上面侧翼LTR，设置一个标准合并或算成两个独立的internal
 
+gpt又找了两篇关于hERV分类的文章：
+- [Human transposable elements in Repbase: genomic footprints from fish to humans](https://pmc.ncbi.nlm.nih.gov/articles/PMC5753468)
+- [Current status of human endogenous retrovirus annotation](https://academic.oup.com/bib/article/27/1/bbag062/8487145)：是基于上面那篇文章做的
+
+telescope是怎样找侧翼LTR的：
+- 先按家族指定能配对的模型：`families.tsv`每行给出一个家族、一个internal模型和一组LTR模型。例如`HERVFH19-int`可以配`LTR19A`和`LTR19B`，只有表中允许的模型才进入这个家族的侧翼搜索
+- 再按这个家族定窗口：默认取该家族可配LTR中最长的重复模型全长，四舍五入到100bp的单位长度，然后把internal的整体跨度向两端各扩这么远。例如LTR19A是486bp，LTR19B是580bp，所以我们参照这条规则时，HERVFH19的窗口就是两端各600bp
+- 把命中窗口的同链候选都纳入：LTR只要和扩展后的区间有交集就进入候选，所以同一侧可以有多条，internal跨度中间的空档里也可能有LTR。比如原GTF中的`ERVLB4_5q31.1`，3′侧同时有`MLT2C1`和`MLT2B2`，距internal分别为3bp和631bp
+- 最后检查位点结构和冲突
+  - 连续多行同类片段在判断结构时算一组
+    - prototype：`LTR–internal–LTR`，两侧都有LTR
+    - oneside：`LTR–internal`或`internal–LTR`，只有一侧有LTR
+    - internal：只有`internal`
+    - unknown：其他排列，例如`internal–LTR–internal`
+  - 两个位点发生冲突时：它用候选位点从最左片段到最右片段的整体跨度找冲突组，正反链都参与
+  
+  | 规则        | 具体判断                                                           | 处理                                                    | 原GTF中的最终位点数 |
+  | ----------- | ------------------------------------------------------------------ | ------------------------------------------------------- | ------------------: |
+  | `tandem`    | 左边位点最右端和右边位点最左端都是LTR，且两条LTR的起止坐标完全相同 | 合并                                                    |                  24 |
+  | `insert`    | 一个位点的整体跨度完全包含另一个，且两个跨度不完全相同             | 合并                                                    |                  19 |
+  | `mergeable` | 同一冲突组里的位点方向相同。这一步只检查链方向                     | 合并                                                    |                   7 |
+  | `opposite`  | 两个位点方向相反，整体跨度重叠不足100bp                            | 合并，并把片段统一到主位点的链，原方向写入`prev_strand` |                  14 |
+  | `largegap`  | 前面都未命中，其中一个位点内部相邻片段的坐标差超过1,000bp          | 用`diff`从有大空档的位点扣除与另一位点跨度相交的部分    |                   1 |
+
+  - 一组有三个及以上位点，自动规则只检查它们是否全都同链
+  - 自动规则无法处理时，人工可以保留原样、删除指定候选、合并，或裁掉冲突部分
+  - 注：10%模型覆盖率筛的是位点的internal，侧翼LTR没有单独的10%门槛
+
+合并初步思路：
+- 先rmsk核验，规则同try2
+- 
+
+
 
 
 
